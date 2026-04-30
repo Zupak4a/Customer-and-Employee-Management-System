@@ -11,7 +11,6 @@ if (!empty($data->firstName) && !empty($data->lastName)) {
     $user = $conn->real_escape_string($data->username);
     $pass = $conn->real_escape_string($data->password);
 
-    // เพิ่มข้อมูลลงตาราง customers
     $sql = "INSERT INTO customers (firstName, lastName, phone, username, password) 
             VALUES ('$fName', '$lName', '$phone', '$user', '$pass')";
 

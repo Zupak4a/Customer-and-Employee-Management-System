@@ -45,13 +45,11 @@ export default {
         });
 
         if (response.data.status === 'success') {
-          // บันทึกสถานะและ Role ลง LocalStorage เพื่อใช้ในหน้าอื่น ๆ
           localStorage.setItem('userRole', response.data.user.role);
           localStorage.setItem('userName', response.data.user.name);
           
           alert(response.data.message);
           
-          // เปลี่ยนหน้าไปยังหน้าจัดการลูกค้า และทำการ Reload เพื่ออัปเดตสิทธิ์ isAdmin
           window.location.href = '/customers';
         } else {
           alert(response.data.message);

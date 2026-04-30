@@ -3,7 +3,6 @@
     <div class="row justify-content-center">
       <div class="col-md-5">
         <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
-          <!-- ส่วนหัวการ์ดสีน้ำเงินเข้ม -->
           <div class="bg-dark py-4 text-center">
             <i class="bi bi-person-badge-fill text-white" style="font-size: 5rem;"></i>
           </div>
@@ -55,7 +54,6 @@ export default {
     }
   },
   mounted() {
-    // บังคับดึงข้อมูลทันทีเมื่อโหลด Component นี้
     this.loadUserData();
   },
   methods: {
@@ -67,7 +65,6 @@ export default {
         this.userName = name;
         this.userRole = role;
       } else {
-        // ถ้าไม่มีข้อมูล ให้ดีดกลับไปหน้า Login
         this.$router.push('/login');
       }
     },

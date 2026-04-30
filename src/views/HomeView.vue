@@ -1,8 +1,6 @@
 <template>
   <div class="home">
-    <!-- ========================================== -->
-    <!-- ส่วนที่ 1: หน้าสำหรับ ADMIN (เมื่อล็อกอินแล้ว) -->
-    <!-- ========================================== -->
+
     <div v-if="isAdmin" class="admin-dashboard py-5 bg-light min-vh-100">
       <div class="container">
         <div class="d-flex justify-content-between align-items-center mb-5">
@@ -15,7 +13,6 @@
           </div>
         </div>
 
-        <!-- Stats Cards -->
         <div class="row g-4 mb-5">
           <div class="col-md-4">
             <div class="card border-0 shadow-sm rounded-4 bg-primary text-white">
@@ -58,7 +55,6 @@
           </div>
         </div>
 
-        <!-- Quick Actions & Recent Info -->
         <div class="row g-4">
           <div class="col-lg-8">
             <div class="card border-0 shadow-sm rounded-4 h-100">
@@ -94,9 +90,6 @@
       </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- ส่วนที่ 2: หน้าสำหรับผู้เยี่ยมชม (ตอนไม่ได้ล็อกอิน) -->
-    <!-- ========================================== -->
     <div v-else class="visitor-page">
       <div class="bg-primary text-white py-5 shadow-sm">
         <div class="container text-center py-5">

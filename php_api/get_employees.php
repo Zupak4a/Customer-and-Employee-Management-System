@@ -3,7 +3,6 @@ header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 include 'condb.php';
 
-// ดึงข้อมูลจากตารางพนักงาน (ตรวจสอบชื่อตารางใน SQL ของคุณด้วย)
 $sql = "SELECT emp_id, username, role FROM employees";
 $result = $conn->query($sql);
 

@@ -8,13 +8,11 @@ if (!empty($data->username) && !empty($data->password)) {
     $user = $conn->real_escape_string($data->username);
     $pass = $conn->real_escape_string($data->password);
 
-    // ตรวจสอบข้อมูลจากตาราง employees
     $sql = "SELECT emp_id, emp_name, role FROM employees WHERE username = '$user' AND password = '$pass'";
     $result = $conn->query($sql);
 
     if ($result->num_rows > 0) {
         $row = $result->fetch_assoc();
-        // ส่งสถานะความสำเร็จและ Role กลับไปให้ Vue.js
         echo json_encode([
             "status" => "success",
             "message" => "เข้าสู่ระบบสำเร็จ",

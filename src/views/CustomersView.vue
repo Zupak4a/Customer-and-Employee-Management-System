@@ -1,6 +1,5 @@
 <template>
   <div class="container py-5">
-    <!-- Header Section -->
     <div class="row mb-4">
       <div class="col-12 text-center">
         <h2 class="fw-bold text-dark mb-1">รายชื่อลูกค้าสมาชิก</h2>
@@ -8,7 +7,6 @@
       </div>
     </div>
 
-    <!-- Table Card Section (แสดงแค่ตารางไม่มีปุ่มจัดการ) -->
     <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
       <div class="card-body p-0">
         <div class="table-responsive">
@@ -21,7 +19,6 @@
               </tr>
             </thead>
             <tbody>
-              <!-- ดึงข้อมูลลูกค้า 20 รายการจาก labb.sql มาแสดง[cite: 2] -->
               <tr v-for="customer in customers" :key="customer.customer_id" class="border-bottom">
                 <td class="ps-4 fw-medium text-primary">#{{ customer.customer_id }}</td>
                 <td>
@@ -35,7 +32,6 @@
                 </td>
               </tr>
               
-              <!-- กรณีไม่มีข้อมูลหรือกำลังโหลด -->
               <tr v-if="customers.length === 0">
                 <td colspan="3" class="text-center py-5 text-muted">
                   <div class="spinner-border text-primary spinner-border-sm me-2" role="status"></div>
@@ -57,7 +53,7 @@ export default {
   name: 'CustomersView',
   data() {
     return {
-      customers: [] // ข้อมูลจากตาราง customers ใน labb.sql[cite: 2]
+      customers: [] 
     }
   },
   mounted() {
@@ -66,7 +62,6 @@ export default {
   methods: {
     async fetchCustomers() {
       try {
-        // ตรวจสอบ URL ให้ตรงกับโฟลเดอร์ php_api ของคุณ
         const response = await axios.get('http://localhost/project-ict12267/php_api/get_customers.php');
         this.customers = response.data;
       } catch (error) {

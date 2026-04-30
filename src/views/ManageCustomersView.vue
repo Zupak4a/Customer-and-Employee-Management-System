@@ -1,18 +1,15 @@
 <template>
   <div class="container py-5">
-    <!-- ส่วนหัวของหน้าจัดการ -->
     <div class="d-flex justify-content-between align-items-center mb-4">
       <div>
         <h2 class="fw-bold">แผงควบคุมผู้ดูแลระบบ</h2>
         <p class="text-muted small">จัดการข้อมูลลูกค้าสมาชิกในฐานข้อมูล labb</p>
       </div>
-      <!-- ปุ่มเปิด Modal สำหรับเพิ่มข้อมูลใหม่ -->
       <button class="btn btn-success rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#adminModal" @click="resetForm">
         <i class="bi bi-plus-lg me-2"></i> เพิ่มลูกค้าใหม่
       </button>
     </div>
 
-    <!-- ตารางแสดงข้อมูลลูกค้า -->
     <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
       <div class="card-body p-0">
         <div class="table-responsive">
@@ -50,7 +47,6 @@
       </div>
     </div>
 
-    <!-- Modal (Popup) -->
     <div class="modal fade" id="adminModal" ref="adminModal" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4">
@@ -144,29 +140,23 @@ export default {
       ? 'http://localhost/project-ict12267/php_api/update_customer.php' 
       : 'http://localhost/project-ict12267/php_api/insert_customer.php';
     
-    console.log("Sending data:", this.form); // ดูข้อมูลที่ส่งไป
-    const res = await axios.post(url, this.form);
-    console.log("Response:", res.data); // ดูค่าที่ PHP ตอบกลับมา
+    console.log("Sending data:", this.form); 
+    console.log("Response:", res.data); 
 
     if (res.data.status === 'success') {
-      // ปิด Modal แบบนุ่มนวลด้วยการจำลองการคลิกปุ่ม x
       const closeBtn = document.getElementById('closeModalBtn');
       if (closeBtn) closeBtn.click();
 
       alert(res.data.message);
       
-      // ใช้การโหลดข้อมูลใหม่แทนการรีโหลดทั้งหน้า (User Experience จะดีกว่า)
       await this.fetchCustomers(); 
-      // หรือถ้าอยากรีโหลดจริงๆ ให้เปิดใช้บรรทัดล่างนี้:
-      // window.location.reload(); 
+
 
     } else {
-      // ถ้า PHP ส่ง status อื่นมา (เช่น error) ให้โชว์ message จาก PHP
       alert("เกิดข้อผิดพลาดจากเซิร์ฟเวอร์: " + (res.data.message || "ไม่มีข้อความตอบกลับ"));
     }
   } catch (err) {
     console.error("Critical Error:", err);
-    // ถ้า axios พัง (เช่นต่อเน็ตไม่ได้ หรือ URL ผิด)
     alert("ไม่สามารถเชื่อมต่อกับ API ได้ (Network Error)");
   }
 },
@@ -177,17 +167,13 @@ export default {
         customer_id: id
       });
 
-      // ตรวจสอบ Response จาก PHP
       if (res.data.status === 'success') {
         alert(res.data.message);
         
-        // วิธีที่ 1: ดึงข้อมูลใหม่ทันที (แนะนำ)
         await this.fetchCustomers(); 
         
-        // วิธีที่ 2: ถ้ายังต้องการรีโหลดทั้งหน้าจริงๆ ให้ใช้:
-        // window.location.reload();
+
       } else {
-        // ถ้า PHP ส่ง error มาให้แสดงข้อความนั้น
         alert("เกิดข้อผิดพลาด: " + (res.data.message || "ไม่สามารถลบข้อมูลได้"));
       }
     } catch (err) {

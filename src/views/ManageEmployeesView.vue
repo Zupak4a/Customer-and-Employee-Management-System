@@ -35,7 +35,6 @@
       </div>
     </div>
 
-    <!-- Modal เพิ่มพนักงาน -->
     <div class="modal fade" id="empModal" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4">
@@ -94,14 +93,13 @@ export default {
     async deleteEmployee(id) {
   if (confirm('คุณต้องการลบสมาชิกคนนี้ใช่หรือไม่?')) {
     try {
-      // ตรวจสอบ URL ว่าพิมพ์ชื่อไฟล์ถูกเป๊ะๆ หรือไม่
       const res = await axios.post('http://localhost/project-ict12267/php_api/delete_employee.php', {
-        emp_id: id  // ต้องเป็น emp_id ตามที่เขียนใน PHP
+        emp_id: id  
       });
       
       if (res.data.status === 'success') {
         alert(res.data.message);
-        window.location.reload(); // รีโหลดหน้าจอเพื่ออัปเดตตาราง
+        window.location.reload(); 
       }
     } catch (err) {
       console.error(err);
